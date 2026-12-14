@@ -1,0 +1,21 @@
+# Intent to Green checks. Runs on pull requests from story/<ID> branches.
+# Add your stack's test, lint and arch-test jobs alongside this one.
+name: I2G checks
+on: pull_request
+
+jobs:
+  i2g:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Story stays inside its boundaries
+        run: scripts/check-story-paths.sh
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BASE_REF: origin/${{ github.base_ref }}
+      - name: Every scenario has a test
+        run: scripts/check-traceability.sh
+        env:
+          BRANCH: ${{ github.head_ref }}

@@ -1,0 +1,11 @@
+# Laravel 13 + Pest + Larastan + Pint
+stack=Laravel 13 + Pest
+package_manager=Composer
+modules_dir=app/Modules
+tests_dir=tests
+test_all_cmd=php artisan test
+test_module_cmd=php artisan test tests/Feature/<Module>
+lint_cmd=vendor/bin/phpstan analyse
+format_cmd=vendor/bin/pint
+format_file_cmd=vendor/bin/pint
+format_exts=php

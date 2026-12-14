@@ -1,0 +1,11 @@
+# Rust workspace, one crate per module
+stack=Rust (cargo workspace) + cargo test
+package_manager=Cargo
+modules_dir=crates
+tests_dir=crates
+test_all_cmd=cargo test --workspace
+test_module_cmd=cargo test -p <crate>
+lint_cmd=cargo clippy --workspace --all-targets -- -D warnings
+format_cmd=cargo fmt --all
+format_file_cmd=rustfmt --edition 2024
+format_exts=rs

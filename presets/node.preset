@@ -1,0 +1,11 @@
+# Node / TypeScript with a test runner wired to `npm test`
+stack=Node + TypeScript
+package_manager=npm
+modules_dir=src/modules
+tests_dir=src
+test_all_cmd=npm test
+test_module_cmd=npm test -- src/modules/<module>
+lint_cmd=npx eslint .
+format_cmd=npx prettier --write .
+format_file_cmd=npx prettier --write
+format_exts=ts tsx js jsx

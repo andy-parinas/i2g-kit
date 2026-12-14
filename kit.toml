@@ -1,0 +1,46 @@
+# Intent to Green kit manifest. Read by the i2g CLI; see KIT_FORMAT.md.
+schema = 1
+name = "intent-to-green"
+min_cli = "0.1.0"
+template_dir = "template"
+presets_dir = "presets"
+
+[defaults]
+strategy = "create-only"        # copy if missing; never overwrite
+
+# ---- files that need a different strategy -------------------------------
+
+[[files]]
+path = "CLAUDE.md"
+strategy = "block"              # insert or replace between the markers, keep the rest
+block_start = "<!-- i2g:start"
+block_end = "<!-- i2g:end -->"
+
+[[files]]
+path = ".gitignore.append"
+target = ".gitignore"
+strategy = "append-lines"       # add only the lines that are missing
+
+[[files]]
+path = ".claude/settings.json"
+strategy = "create-only"
+on_conflict = "warn"            # tell the user to merge hooks and permissions by hand
+
+# ---- placeholders: {{name}} in any template file --------------------------
+# Values come from the preset, except the ones marked source = "cli".
+
+[placeholders]
+project_name    = { source = "cli",    description = "Project name (defaults to folder name)" }
+kit_version     = { source = "cli",    description = "Tag of this kit release" }
+date            = { source = "cli",    description = "Install date, YYYY-MM-DD" }
+preset          = { source = "cli",    description = "Name of the preset used" }
+stack           = { source = "preset", description = "Human-readable stack, e.g. Laravel 13 + Pest" }
+package_manager = { source = "preset", description = "Composer, Cargo, npm, ..." }
+modules_dir     = { source = "preset", description = "Folder that holds one subfolder per module" }
+tests_dir       = { source = "preset", description = "Folder searched by the traceability check" }
+test_all_cmd    = { source = "preset", description = "Runs the whole test suite" }
+test_module_cmd = { source = "preset", description = "Runs one module's tests" }
+lint_cmd        = { source = "preset", description = "Linter or static analysis" }
+format_cmd      = { source = "preset", description = "Formats the whole project" }
+format_file_cmd = { source = "preset", description = "Formats one file, path appended" }
+format_exts     = { source = "preset", description = "Space-separated file extensions to format" }
