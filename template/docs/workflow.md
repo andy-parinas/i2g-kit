@@ -18,11 +18,11 @@ Red (test approved, fails for the right reason) -> Green (simplest code) -> Refa
 (tests green) -> Verify (full suite, lint) -> Commit ("<ID>.<n>: ...").
 
 ## Definition of Done (a story is done when)
-- [ ] Every scenario has a passing test; scripts/check-traceability.sh and check-story-paths.sh pass
+- [ ] Every scenario has a passing test; i2g/scripts/check-traceability.sh and check-story-paths.sh pass
 - [ ] CI green; /review-story findings addressed; one human approval
 - [ ] Module SPEC.md updated if a rule changed; ADR written if a decision was made
 - [ ] Product owner accepted it
-- [ ] Story folder moved to features/_done/ and .claude/active-story cleared (/finish-story <ID>)
+- [ ] Story folder moved to i2g/features/_done/ and .claude/active-story cleared (/finish-story <ID>)
 
 ## Each iteration
 - Review the guardrail-breach log; turn repeats into a hook, test or rule.

@@ -7,7 +7,7 @@ argument-hint: [story-id]
 
 Start story $ARGUMENTS.
 
-1. Find features/$ARGUMENTS-*/story.md. If it doesn't exist, stop and say so.
+1. Find i2g/features/$ARGUMENTS-*/story.md. If it doesn't exist, stop and say so.
 2. If the current git branch isn't story/$ARGUMENTS, ask before creating and switching to it.
 3. Write only the ID to .claude/active-story so the do-not-touch guard applies.
 4. Check the Definition of Ready in docs/workflow.md. Report anything missing (rules,

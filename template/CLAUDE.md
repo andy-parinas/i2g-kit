@@ -6,7 +6,7 @@ System overview and module map: docs/architecture.md
 Workflow, Definition of Ready and Definition of Done: docs/workflow.md
 
 ## Before any task
-1. You will be given a story ID (e.g. ORD-012). Read features/<ID>-*/story.md first.
+1. You will be given a story ID (e.g. ORD-012). Read i2g/features/<ID>-*/story.md first.
 2. Read ONLY the files in the story's `context:` list, plus the CLAUDE.md of the module you work in.
 3. You may read another module's contract.md. Never read or change another module's internals.
 4. Never touch paths listed under `do-not-touch:` in the story.
@@ -32,7 +32,7 @@ Stop and report after three failed attempts at the same step.
 - Test (all):        {{test_all_cmd}}
 - Lint / analyse:    {{lint_cmd}}
 - Format:            {{format_cmd}}
-- Traceability:      scripts/check-traceability.sh <ID>
+- Traceability:      i2g/scripts/check-traceability.sh <ID>
 
 ## Commits
 One scenario per commit. Message starts with the scenario ID: "ORD-012.1: <what changed>".
