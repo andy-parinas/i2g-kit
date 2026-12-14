@@ -64,9 +64,9 @@ no_unfilled_placeholders() {
   return 0
 }
 
-# no_old_paths <dir>: succeeds when nothing still points at the pre-2.0 features/ or scripts/.
+# no_old_paths <dir>: succeeds when nothing still points at the old features/ or scripts/ folders.
 no_old_paths() {
-  ! grep -rqE '(^|[^A-Za-z0-9_./-])(features|scripts)/|"/(features|scripts)/' "$1" --exclude-dir=.git
+  ! grep -rqE '(features|scripts)/' "$1" --exclude-dir=.git
 }
 
 # output_has <text> <command...>: succeeds when the command's output contains the text.
@@ -84,10 +84,10 @@ guard() { hook_input "$2" | CLAUDE_PROJECT_DIR="$1" "$1/.claude/hooks/guard-stor
 
 # add_story <project> <modules_dir>: writes story ORD-001 with one scenario and a guarded path.
 add_story() {
-  mkdir -p "$1/i2g/features/ORD-001-sample"
+  mkdir -p "$1/i2g/stories/ORD-001-sample"
   printf 'Feature: sample\n  Scenario: ORD-001.1 does a thing\n' \
-    > "$1/i2g/features/ORD-001-sample/scenarios.feature"
-  printf 'do-not-touch:\n  - %s/Billing/**\n' "$2" > "$1/i2g/features/ORD-001-sample/story.md"
+    > "$1/i2g/stories/ORD-001-sample/scenarios.feature"
+  printf 'do-not-touch:\n  - %s/Billing/**\n' "$2" > "$1/i2g/stories/ORD-001-sample/story.md"
 }
 
 # test_preset <preset>: applies one preset to a fresh project and runs every check on it.
@@ -106,7 +106,7 @@ test_preset() {
     "$KIT_DIR/apply.sh" "$project" --preset "$preset"
   check "no unfilled placeholders" no_unfilled_placeholders "$project"
   check "no pre-2.0 paths left" no_old_paths "$project"
-  check "check scripts are executable" test -x "$project/i2g/scripts/check-traceability.sh"
+  check "check scripts are executable" test -x "$project/i2g/checks/check-traceability.sh"
   check "hooks are executable" test -x "$project/.claude/hooks/guard-story-paths.sh"
   check ".gitignore has active-story" grep -qxF .claude/active-story "$project/.gitignore"
   check "records the install" grep -q "preset=$preset" "$project/.i2g-kit"
@@ -114,9 +114,9 @@ test_preset() {
     "$KIT_DIR/apply.sh" "$project" --preset "$preset"
 
   add_story "$project" "$modules"
-  check "traceability fails without a test" fails "$project/i2g/scripts/check-traceability.sh" ORD-001
+  check "traceability fails without a test" fails "$project/i2g/checks/check-traceability.sh" ORD-001
   mkdir -p "$project/$tests_dir" && echo "// ORD-001.1" > "$project/$tests_dir/sample_test.txt"
-  check "traceability passes with a test" "$project/i2g/scripts/check-traceability.sh" ORD-001
+  check "traceability passes with a test" "$project/i2g/checks/check-traceability.sh" ORD-001
 
   echo ORD-001 > "$project/.claude/active-story"
   check "guard blocks a do-not-touch path" fails guard "$project" "$project/$modules/Billing/a.txt"
@@ -126,7 +126,7 @@ test_preset() {
   mkdir -p "$project/$modules/Billing" && touch "$project/$modules/Billing/a.txt"
   commit_all "$project" billing
   check "story-paths catches a do-not-touch change" \
-    fails env BASE_REF=main "$project/i2g/scripts/check-story-paths.sh"
+    fails env BASE_REF=main "$project/i2g/checks/check-story-paths.sh"
 }
 
 # test_existing_files: checks that apply.sh keeps a project's own CLAUDE.md and settings.json.

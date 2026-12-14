@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Fails if the branch changed any path the story lists under do-not-touch.
 # Catches changes the editor hook can't see (shell commands, other tools, humans).
-# Usage: i2g/scripts/check-story-paths.sh [ID]     BASE_REF defaults to origin/main
+# Usage: i2g/checks/check-story-paths.sh [ID]     BASE_REF defaults to origin/main
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 . .claude/hooks/lib.sh
-id="$(i2g/scripts/story-id.sh "${1:-}")" || { echo "Not a story/<ID> branch and no ID given: skipping."; exit 0; }
+id="$(i2g/checks/story-id.sh "${1:-}")" || { echo "Not a story/<ID> branch and no ID given: skipping."; exit 0; }
 story="$(i2g_story_file "$PWD" "$id")"
 [ -z "$story" ] && { echo "No story.md found for $id"; exit 1; }
 

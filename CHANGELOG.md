@@ -7,9 +7,9 @@ files, rules or presets, PATCH fixes wording or scripts. Tag each release as vX.
 
 Breaking: the project layout changed. See "From 1.x to 2.0.0" in the README to upgrade.
 
-- Moved `features/` to `i2g/features/` and `scripts/` to `i2g/scripts/`, so the kit can't clash
-  with a project's own `features/` (Cucumber, Behat) or `scripts/` (Node) folders. `docs/` is
-  unchanged.
+- Moved `features/` to `i2g/stories/` and `scripts/` to `i2g/checks/`. The kit can no longer
+  clash with a project's own `features/` (Cucumber, Behat) or `scripts/` (Node) folders, and the
+  new names say what each folder holds. `docs/` is unchanged.
 - Updated every reference: `CLAUDE.md`, hooks, skills, the testing rule, the CI workflow, the PR
   template, `docs/workflow.md` and the check scripts.
 - apply.sh: checks `i2g/` for unfilled placeholders and prints the new paths in "Next steps".

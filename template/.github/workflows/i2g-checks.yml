@@ -11,11 +11,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: Story stays inside its boundaries
-        run: i2g/scripts/check-story-paths.sh
+        run: i2g/checks/check-story-paths.sh
         env:
           BRANCH: ${{ github.head_ref }}
           BASE_REF: origin/${{ github.base_ref }}
       - name: Every scenario has a test
-        run: i2g/scripts/check-traceability.sh
+        run: i2g/checks/check-traceability.sh
         env:
           BRANCH: ${{ github.head_ref }}

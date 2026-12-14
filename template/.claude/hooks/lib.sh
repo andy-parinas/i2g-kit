@@ -15,7 +15,7 @@ i2g_file_path() {
 # Print the story.md path for a story ID (active or done), or nothing.
 i2g_story_file() {
   local root="$1" id="$2" f
-  for f in "$root"/i2g/features/"$id"-*/story.md "$root"/i2g/features/_done/"$id"-*/story.md; do
+  for f in "$root"/i2g/stories/"$id"-*/story.md "$root"/i2g/stories/_done/"$id"-*/story.md; do
     [ -f "$f" ] && { printf '%s\n' "$f"; return; }
   done
 }

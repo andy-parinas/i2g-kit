@@ -134,5 +134,5 @@ Next steps:
   2. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
   3. For each module, copy docs/templates/module-*.md and contract.md into $(get_var modules_dir)/<Module>/.
   4. Commit, then in Claude Code run /hooks to confirm the hooks loaded.
-  5. Write your first story from i2g/features/_template/ and run /start-story <ID>.
+  5. Write your first story from i2g/stories/_template/ and run /start-story <ID>.
 EOF

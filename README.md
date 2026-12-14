@@ -107,7 +107,7 @@ Then follow the "Next steps" the script prints.
     | `.claude/settings.json` | **Skipped.** The script tells you to merge the kit's hooks and deny rules in by hand                                                                                                                 |
     | Any other existing file | Skipped and listed in the report                                                                                                                                                                     |
 
-4. **Keeps scripts executable** (`.claude/hooks/*.sh`, `i2g/scripts/*.sh`).
+4. **Keeps scripts executable** (`.claude/hooks/*.sh`, `i2g/checks/*.sh`).
 5. **Records the install** in `.i2g-kit`: kit version, preset and date.
 6. **Checks its work.** If any `{{placeholder}}` is left unfilled, it lists the files.
 7. **Prints a report and next steps.**
@@ -129,7 +129,7 @@ Next steps:
   2. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
   3. For each module, copy docs/templates/module-*.md and contract.md into app/Modules/<Module>/.
   4. Commit, then in Claude Code run /hooks to confirm the hooks loaded.
-  5. Write your first story from i2g/features/_template/ and run /start-story <ID>.
+  5. Write your first story from i2g/stories/_template/ and run /start-story <ID>.
 ```
 
 ### After running it
@@ -150,7 +150,7 @@ Next steps:
 | `WARNING: unfilled placeholders remain`       | The preset is missing a value               | Add the missing key to the preset and run again, or fill the listed files by hand |
 | `NOTE: .claude/settings.json already existed` | Your project had its own settings           | Copy the kit's `permissions.deny` and `hooks` entries into it by hand             |
 | `/hooks` shows nothing in Claude Code         | Settings not merged, or JSON error          | Merge as above; check the JSON is valid; restart Claude Code                      |
-| Hook error "permission denied"                | Scripts lost their executable bit           | `chmod +x .claude/hooks/*.sh i2g/scripts/*.sh`                                    |
+| Hook error "permission denied"                | Scripts lost their executable bit           | `chmod +x .claude/hooks/*.sh i2g/checks/*.sh`                                    |
 | `Permission denied` running `apply.sh`        | Executable bit lost in download             | Run it as `bash ./i2g-kit/apply.sh ...`                                           |
 
 ---
@@ -171,19 +171,19 @@ Next steps:
 
 ### From 1.x to 2.0.0
 
-2.0.0 moves `features/` and `scripts/` under `i2g/`. In the project:
+2.0.0 moves `features/` to `i2g/stories/` and `scripts/` to `i2g/checks/`. In the project:
 
 ```bash
 mkdir -p i2g
-git mv features i2g/features
-git mv scripts i2g/scripts
+git mv features i2g/stories
+git mv scripts i2g/checks
 ```
 
 Then update the files that refer to those paths: the I2G block in `CLAUDE.md`,
 `.claude/hooks/lib.sh`, `.claude/hooks/guard-story-paths.sh`, `.claude/rules/testing.md`,
 `.claude/skills/*/SKILL.md`, `.github/workflows/i2g-checks.yml`,
-`.github/pull_request_template.md`, `docs/workflow.md`, `i2g/features/README.md` and
-`i2g/scripts/*.sh`. Easiest is to apply 2.0.0 to an empty folder with the same preset, so the
+`.github/pull_request_template.md`, `docs/workflow.md`, `i2g/stories/README.md` and
+`i2g/checks/*.sh`. Easiest is to apply 2.0.0 to an empty folder with the same preset, so the
 placeholders are filled, and copy those files from there. If you changed any of them, apply the
 diff by hand.
 
@@ -226,15 +226,16 @@ extra care: they run on every developer's machine.
 | `docs/workflow.md`         | Phases, Definition of Ready, build loop, Definition of Done                                                   | Living    |
 | `docs/adr/`                | MADR template, ADR-0001, and the index agents read first                                                      | Permanent |
 | `docs/templates/`          | Per-module `CLAUDE.md`, `SPEC.md`, `contract.md`, and a path-rule template                                    | -         |
-| `i2g/features/`            | One temporary folder per story; `_done/` archive                                                              | Temporary |
-| `i2g/scripts/`             | Traceability and story-boundary checks, used by CI                                                            | -         |
+| `i2g/stories/`             | One temporary folder per story; `_done/` archive                                                              | Temporary |
+| `i2g/checks/`              | Traceability and story-boundary checks, used by CI                                                            | -         |
 | `.github/`                 | Pull request template and the I2G checks workflow                                                             | -         |
 | `.i2g-kit`                 | Which kit version and preset the project was set up with                                                      | -         |
 
 `docs/` holds the project's own documents, which outlive the kit, so it stays at the root where
-people expect it. The kit's machinery (stories and check scripts) lives under one visible `i2g/`
-folder, so it can't clash with a project's own `features/` (the Cucumber and Behat default) or
-`scripts/` (common in Node projects).
+people expect it. The kit's own folders live under one visible `i2g/` folder and are named for
+what they hold: `stories/` and `checks/`. Before 2.0.0 they were `features/` and `scripts/` at
+the root, which could clash with a project's own `features/` (the Cucumber and Behat default)
+or `scripts/` (common in Node projects).
 
 ## Placeholder conventions
 
