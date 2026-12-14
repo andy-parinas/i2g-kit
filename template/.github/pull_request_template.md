@@ -1,5 +1,5 @@
 ## Story
-<ID>: i2g/stories/<ID>-*/story.md
+<ID>: stories/<ID>-*/story.md
 
 ## Scenarios covered
 - [ ] <ID>.1

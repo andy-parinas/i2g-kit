@@ -7,10 +7,10 @@ argument-hint: [story-id]
 
 Review story $ARGUMENTS. Do not change any files.
 
-1. Read i2g/stories/$ARGUMENTS-*/story.md, its scenarios.feature, the module SPEC.md and the ADRs
+1. Read stories/$ARGUMENTS-*/story.md, its scenarios.feature, the module SPEC.md and the ADRs
    in its context list. Do not read the build conversation; judge only the result.
 2. Get the diff against the main branch: `git diff main...HEAD`.
-3. Run i2g/checks/check-traceability.sh $ARGUMENTS and i2g/checks/check-story-paths.sh $ARGUMENTS.
+3. Run checks/check-traceability.sh $ARGUMENTS and checks/check-story-paths.sh $ARGUMENTS.
 4. Report, as a short list:
    - Scenarios without a matching test
    - Behaviour in the diff that no scenario asks for

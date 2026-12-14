@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Write|Edit): blocks edits to the active story's do-not-touch paths.
 # /start-story writes the ID to .claude/active-story; /finish-story removes it.
-# Note: this guards the Write and Edit tools only. CI (i2g/checks/check-story-paths.sh)
+# Note: this guards the Write and Edit tools only. CI (checks/check-story-paths.sh)
 # catches changes made any other way.
 set -uo pipefail
 root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
@@ -14,7 +14,7 @@ rel="${file#"$root"/}"
 [ -f "$root/.claude/active-story" ] || exit 0
 id="$(tr -d '[:space:]' < "$root/.claude/active-story")"
 [ -z "$id" ] && exit 0
-story="$(ls "$root"/i2g/stories/"$id"-*/story.md 2>/dev/null | head -n1)"
+story="$(ls "$root"/stories/"$id"-*/story.md 2>/dev/null | head -n1)"
 [ -z "$story" ] && exit 0   # story finished or missing: no guard
 
 while IFS= read -r pattern; do

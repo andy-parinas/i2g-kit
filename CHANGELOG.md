@@ -7,12 +7,13 @@ files, rules or presets, PATCH fixes wording or scripts. Tag each release as vX.
 
 Breaking: the project layout changed. See "From 1.x to 2.0.0" in the README to upgrade.
 
-- Moved `features/` to `i2g/stories/` and `scripts/` to `i2g/checks/`. The kit can no longer
+- Renamed `features/` to `stories/` and `scripts/` to `checks/`. The kit is much less likely to
   clash with a project's own `features/` (Cucumber, Behat) or `scripts/` (Node) folders, and the
   new names say what each folder holds. `docs/` is unchanged.
 - Updated every reference: `CLAUDE.md`, hooks, skills, the testing rule, the CI workflow, the PR
   template, `docs/workflow.md` and the check scripts.
-- apply.sh: checks `i2g/` for unfilled placeholders and prints the new paths in "Next steps".
+- apply.sh: checks `stories/` and `checks/` for unfilled placeholders and prints the new paths
+  in "Next steps".
 - apply.sh is now executable in git, so `./i2g-kit/apply.sh` works straight after cloning.
 - Added `tests/run.sh` (listed in 1.1.0 but missing): applies every preset to throwaway
   projects and checks the install, the hooks and the check scripts.

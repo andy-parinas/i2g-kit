@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Checks that every scenario ID of a story appears in at least one test.
-# Usage: i2g/checks/check-traceability.sh [ID]
+# Usage: checks/check-traceability.sh [ID]
 #   ID defaults to the story/<ID> branch; with no story branch, checks all active stories.
 # TESTS_DIR defaults to {{tests_dir}}.
 set -uo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 TESTS_DIR="${TESTS_DIR:-{{tests_dir}}}"
-id="$(i2g/checks/story-id.sh "${1:-}" 2>/dev/null || true)"
+id="$(checks/story-id.sh "${1:-}" 2>/dev/null || true)"
 missing=0; checked=0
 
-for feature in i2g/stories/${id:-*}-*/scenarios.feature i2g/stories/_done/${id:-__none__}-*/scenarios.feature; do
+for feature in stories/${id:-*}-*/scenarios.feature stories/_done/${id:-__none__}-*/scenarios.feature; do
   [ -f "$feature" ] || continue
   for sid in $(grep -oE 'Scenario( Outline)?: [A-Z][A-Z0-9]*-[0-9]+\.[0-9]+' "$feature" | awk '{print $NF}'); do
     checked=$((checked+1))

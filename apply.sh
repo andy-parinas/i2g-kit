@@ -116,7 +116,7 @@ for f in ${appended[@]+"${appended[@]}"}; do echo "  appended: $f"; done
 for f in ${skipped[@]+"${skipped[@]}"};  do echo "  skipped:  $f"; done
 
 if [ $DRY -eq 0 ]; then
-  left="$(cd "$TARGET" && grep -rlE '\{\{[a-z_]+\}\}' CLAUDE.md .claude docs i2g .github 2>/dev/null || true)"
+  left="$(cd "$TARGET" && grep -rlE '\{\{[a-z_]+\}\}' CLAUDE.md .claude docs stories checks .github 2>/dev/null || true)"
   if [ -n "$left" ]; then
     echo "WARNING: unfilled placeholders remain in:"; echo "$left" | sed 's/^/  /'
   fi
@@ -134,5 +134,5 @@ Next steps:
   2. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
   3. For each module, copy docs/templates/module-*.md and contract.md into $(get_var modules_dir)/<Module>/.
   4. Commit, then in Claude Code run /hooks to confirm the hooks loaded.
-  5. Write your first story from i2g/stories/_template/ and run /start-story <ID>.
+  5. Write your first story from stories/_template/ and run /start-story <ID>.
 EOF
