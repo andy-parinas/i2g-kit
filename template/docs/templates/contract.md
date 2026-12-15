@@ -1,10 +1,11 @@
-# <Module> contract (v1)
+Contract: <Part>   (version 1)
 
-<!-- The ONLY part of this module other modules may depend on. Copy to <module folder>/contract.md.
-     Breaking changes need a new ADR and a version bump. -->
+<!-- Copy to {{modules_dir}}/<Part>/CONTRACT.md (or docs/parts/<Part>/ if the part's code is
+     spread across folders). The ONLY part of this part other parts may depend on.
+     A change that breaks other parts needs a decision record and a version bump. -->
 
-```<language>
-<interface / trait / API signature with one-line doc comments>
-```
+Other parts may use only what is listed here.
 
-Events emitted: <EventName(fields)>
+Offers:     <each action or request, what it needs, and what it returns>
+Promises:   <what other parts can rely on, e.g. "never returns a draft">
+Events:     <anything this part announces, e.g. "article added">

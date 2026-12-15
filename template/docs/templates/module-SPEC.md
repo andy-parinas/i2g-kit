@@ -1,19 +1,16 @@
-# <Module> spec   (traces to: docs/intent.md success measures <n>)
+Spec: <Part>
+Owner:          <name>
+Serves:         <Intent keys whose success measures these rules cover>
 
-<!-- Living document: always describes the module as it is now. Updated in the same
-     change as any rule change. Copy to <module folder>/SPEC.md. -->
+<!-- Copy to {{modules_dir}}/<Part>/SPEC.md (or docs/parts/<Part>/). Living document: always
+     describes the part as it is now. Update it in the same change as any rule change. -->
 
-Data model:
-  <entity(field, field, ...)>
+Data:           <The main things this part stores, and their key details>
 
-Business rules (numbered, each testable):
-  BR-<MOD>-1 <...>
-  BR-<MOD>-2 <...>
+Business Rules (BR):
+  BR-<PART>-1   <One testable statement>
+  BR-<PART>-2   <...>
 
-Interfaces:
-  <route / command / function signature> -> <result>
-
-Non-functional:
-  <performance, security, accessibility targets>
-
-Decisions: ADR-<nnnn>, ...
+Interfaces:     <What this part offers: actions, requests, events>
+Constraints:    <Speed, security, accessibility and similar requirements>
+Decisions:      <Decision records that apply to this part>

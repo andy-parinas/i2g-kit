@@ -1,29 +1,43 @@
-# Workflow
+# How we deliver
 
-Phases: 0 Setup (once) -> 1 Define (per release) -> 2 Prepare story -> 3 Build loop
-(per scenario) -> 4 Review and merge -> 5 Release and learn -> next story / release.
+Product owner: <name>     Technical lead: <name>
+Part owners: <part>: <name>, ...
 
-## Definition of Ready (a story may start when)
-- [ ] It traces to at least one business rule (BR-<MOD>-n)
-- [ ] Scenarios are approved by the product owner and tech lead
-- [ ] `context:` list and `do-not-touch:` paths are filled in
+## Stages
+1 Intent → 2 Spec → 3 Plan → 4 Scenarios → 5 Build loop → 6 Release and learn
+
+## Definition of Ready (a story may be built when)
+- [ ] The story names its Intent, and that Intent is Approved or In delivery
+- [ ] The story traces to at least one Business Rule (BR)
+- [ ] Scenarios include at least one thing that must not happen, and the boundaries
+- [ ] Scenarios are approved by the product owner and technical lead
+- [ ] The story card lists what to read and what not to touch
 - [ ] Dependencies are done
-- [ ] It fits in one agent session; otherwise split it
+- [ ] The story fits in one session; if not, split it
 
 ## Starting a story
-Create branch story/<ID>, then run /start-story <ID> in Claude Code.
+Create the branch story/<ID>, then run /start-story <ID> in Claude Code.
 
 ## Build loop (per scenario)
-Red (test approved, fails for the right reason) -> Green (simplest code) -> Refactor
-(tests green) -> Verify (full suite, lint) -> Commit ("<ID>.<n>: ...").
+Red (test approved, fails for the right reason) → Green (simplest code, test unchanged) →
+Refactor (all tests passing) → Verify (full suite, quality checks) → Commit ("<ID>.<n>: ...").
 
-## Definition of Done (a story is done when)
-- [ ] Every scenario has a passing test; checks/check-traceability.sh and check-story-paths.sh pass
-- [ ] CI green; /review-story findings addressed; one human approval
-- [ ] Module SPEC.md updated if a rule changed; ADR written if a decision was made
-- [ ] Product owner accepted it
-- [ ] Story folder moved to stories/_done/ and .claude/active-story cleared (/finish-story <ID>)
+## Definition of Done (a story is finished when)
+- [ ] Every scenario has a passing test (checks/check-traceability.sh)
+- [ ] No change touches a "Don't touch" area (checks/check-story-paths.sh)
+- [ ] No existing test changed without approval (checks/check-test-changes.sh)
+- [ ] The full test suite and quality checks pass
+- [ ] Reviewed by a fresh agent session (/review-story) and approved by a second person
+- [ ] The part's SPEC.md is updated if a Business Rule (BR) changed
+- [ ] A decision record is written if a decision with real alternatives was made
+- [ ] The product owner has tried it and accepted it
+- [ ] The story folder is moved to stories/_done/ and .claude/active-story cleared (/finish-story)
+
+## Closing an Intent
+When all its stories are live: /close-intent <key> drafts the result; the product owner checks
+each success measure, records the Result, sets Status to Closed, moves the file to
+docs/intents/_done/ and updates docs/product.md.
 
 ## Each iteration
-- Review the guardrail-breach log; turn repeats into a hook, test or rule.
+- Review docs/agent-log.md; turn anything that happened twice into a guardrail.
 - Run /doctor prompt-audit to find conflicting or stale instructions.

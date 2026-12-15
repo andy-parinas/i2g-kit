@@ -11,8 +11,14 @@ strategy = "create-only"        # copy if missing; never overwrite
 # ---- files that need a different strategy -------------------------------
 
 [[files]]
+path = "AGENTS.md"
+strategy = "block"              # all I2G rules; insert or replace between the markers, keep the rest
+block_start = "<!-- i2g:start"
+block_end = "<!-- i2g:end -->"
+
+[[files]]
 path = "CLAUDE.md"
-strategy = "block"              # insert or replace between the markers, keep the rest
+strategy = "block"              # only a pointer (@AGENTS.md) between the markers, keep the rest
 block_start = "<!-- i2g:start"
 block_end = "<!-- i2g:end -->"
 

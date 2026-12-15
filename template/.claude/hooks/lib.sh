@@ -20,9 +20,19 @@ i2g_story_file() {
   done
 }
 
-# Print the do-not-touch patterns from a story.md, one per line.
-i2g_do_not_touch() {
-  awk '/^do-not-touch:/{f=1;next}
-       f&&/^[[:space:]]*-/{sub(/^[[:space:]]*-[[:space:]]*/,"");sub(/[[:space:]]*#.*/,"");print;next}
-       f&&!/^[[:space:]]*$/{f=0}' "$1"
+# Print the items of a list on a story card, one per line.
+# Usage: i2g_list <story.md> <key regex>, e.g. i2g_list story.md "Don't touch|do-not-touch"
+# The list starts after a line "<key>:" and holds lines "  - <item>  # optional comment".
+i2g_list() {
+  awk -v key="$2" '
+    $0 ~ "^(" key "):[[:space:]]*$" {f=1; next}
+    f && /^[[:space:]]*-/ {sub(/^[[:space:]]*-[[:space:]]*/,""); sub(/[[:space:]]+#.*/,""); if ($0!="") print; next}
+    f && /^[[:space:]]*#/ {next}
+    f && !/^[[:space:]]*$/ {f=0}' "$1"
 }
+
+# Print the do-not-touch patterns from a story card, one per line.
+i2g_do_not_touch() { i2g_list "$1" "Don't touch|do-not-touch"; }
+
+# Print the test files a person approved for change on this story, one per line.
+i2g_approved_test_changes() { i2g_list "$1" "Approved test changes"; }

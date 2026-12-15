@@ -40,13 +40,13 @@ git clone --depth 1 --branch <version> <kit-url> ../i2g-kit
 After installing, delete the `i2g-kit` folder. Your project only needs the files the script
 copied in.
 
-| Value            | Meaning                                                       | Example                              |
-| ---------------- | ------------------------------------------------------------- | ------------------------------------ |
-| `<version>`      | A release tag of this repository                              | `v1.0.0`                             |
-| `<kit-url>`      | This repository's clone URL                                   | `https://github.com/you/i2g-kit.git` |
-| `<project-dir>`  | Path to your existing project                                 | `../shop`                            |
-| `<preset>`       | Your stack: a file name in `presets/` without `.preset`       | `laravel`, `rust`, `node`            |
-| `<project-name>` | Name used in the docs (optional; defaults to the folder name) | `shop`                               |
+| Value | Meaning | Example |
+|-------|---------|---------|
+| `<version>` | A release tag of this repository | `v1.0.0` |
+| `<kit-url>` | This repository's clone URL | `https://github.com/you/i2g-kit.git` |
+| `<project-dir>` | Path to your existing project | `../shop` |
+| `<preset>` | Your stack: a file name in `presets/` without `.preset` | `laravel`, `rust`, `node` |
+| `<project-name>` | Name used in the docs (optional; defaults to the folder name) | `shop` |
 
 Then follow the "Next steps" the script prints.
 
@@ -71,12 +71,12 @@ Then follow the "Next steps" the script prints.
 ./apply.sh <project-dir> --preset <name> [--name <project-name>] [--dry-run]
 ```
 
-| Option                  | Required | What it does                                                              |
-| ----------------------- | -------- | ------------------------------------------------------------------------- |
-| `<project-dir>`         | Yes      | Path to the scaffolded project, e.g. `shop` or `../shop`                  |
-| `--preset <name>`       | Yes      | Stack values to use: `laravel`, `rust` or `node` (any file in `presets/`) |
-| `--name <project-name>` | No       | Project name written into the docs. Defaults to the folder name           |
-| `--dry-run`             | No       | Shows what would happen without changing anything                         |
+| Option | Required | What it does |
+|--------|----------|--------------|
+| `<project-dir>` | Yes | Path to the scaffolded project, e.g. `shop` or `../shop` |
+| `--preset <name>` | Yes | Stack values to use: `laravel`, `rust` or `node` (any file in `presets/`) |
+| `--name <project-name>` | No | Project name written into the docs. Defaults to the folder name |
+| `--dry-run` | No | Shows what would happen without changing anything |
 
 ### Examples
 
@@ -100,12 +100,13 @@ Then follow the "Next steps" the script prints.
    with its value.
 3. **Never overwrites.** For files that already exist:
 
-    | File                    | What happens                                                                                                                                                                                         |
-    | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-    | `CLAUDE.md`             | The I2G section (between `<!-- i2g:start -->` and `<!-- i2g:end -->`) is **added at the end**. Existing content, e.g. from Laravel Boost, is kept. If the section is already there, nothing changes. |
-    | `.gitignore`            | Missing lines are added: `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/active-story`                                                                                                    |
-    | `.claude/settings.json` | **Skipped.** The script tells you to merge the kit's hooks and deny rules in by hand                                                                                                                 |
-    | Any other existing file | Skipped and listed in the report                                                                                                                                                                     |
+   | File | What happens |
+   |------|--------------|
+   | `AGENTS.md` | The I2G rules section (between `<!-- i2g:start -->` and `<!-- i2g:end -->`) is **added at the end**. Existing content, e.g. from another agent tool, is kept. If the section is already there, nothing changes. |
+   | `CLAUDE.md` | A short I2G section containing only `@AGENTS.md` is **added at the end**, so Claude Code always loads the rules. Existing content, e.g. from Laravel Boost, is kept. |
+   | `.gitignore` | Missing lines are added: `CLAUDE.local.md`, `.claude/settings.local.json`, `.claude/active-story` |
+   | `.claude/settings.json` | **Skipped.** The script tells you to merge the kit's hooks and deny rules in by hand |
+   | Any other existing file | Skipped and listed in the report |
 
 4. **Keeps scripts executable** (`.claude/hooks/*.sh`, `checks/*.sh`).
 5. **Records the install** in `.i2g-kit`: kit version, preset and date.
@@ -117,19 +118,22 @@ Running it a second time changes nothing.
 ### Example output
 
 ```text
-Intent to Green kit 1.0.0 applied to /home/you/shop (preset: laravel)
-  created:  29 files
+Intent to Green kit 3.0.0 applied to /home/you/shop (preset: laravel)
+  created:  38 files
   appended: CLAUDE.md
   appended: .gitignore: CLAUDE.local.md
   appended: .gitignore: .claude/settings.local.json
   appended: .gitignore: .claude/active-story
 
 Next steps:
-  1. Fill in docs/intent.md and get it approved (no code before this).
-  2. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
-  3. For each module, copy docs/templates/module-*.md and contract.md into app/Modules/<Module>/.
-  4. Commit, then in Claude Code run /hooks to confirm the hooks loaded.
-  5. Write your first story from stories/_template/ and run /start-story <ID>.
+  1. Write docs/product.md (one paragraph) and fill in the roles in docs/workflow.md.
+  2. Write your first Intent: copy docs/intents/_template.md to docs/intents/<key>-<name>.md.
+     A person writes it; run /review-intent <key> for questions; approve it (no code before this).
+  3. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
+  4. For each part, copy docs/templates/module-AGENTS.md (as AGENTS.md), module-CLAUDE.md
+     (as CLAUDE.md), module-SPEC.md (as SPEC.md) and CONTRACT.md into app/Modules/<Part>/.
+  5. Commit, then in Claude Code run /hooks and /context all to confirm hooks and AGENTS.md load.
+  6. Write your first story from stories/_template/ and run /start-story <ID>.
 ```
 
 ### After running it
@@ -137,21 +141,21 @@ Next steps:
 1. Read the report. Merge anything it skipped that you want (especially `settings.json`).
 2. Review the changes with `git diff` and `git status`.
 3. Open Claude Code in the project and run `/hooks`. You should see `guard-story-paths.sh`
-   and `after-edit.sh`.
-4. Commit: `git commit -m "Apply Intent to Green kit 1.0.0"`.
-5. Start Phase 1: write `docs/intent.md`.
+   and `after-edit.sh`. Run `/context all`: `CLAUDE.md` and the imported `AGENTS.md` should load.
+4. Commit: `git commit -m "Apply Intent to Green kit 3.0.0"`.
+5. Write `docs/product.md`, then your first Intent in `docs/intents/`.
 
 ### If something goes wrong
 
-| Message or problem                            | Cause                                       | Fix                                                                               |
-| --------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------- |
-| `Project directory not found`                 | Wrong path, or the app isn't scaffolded yet | Scaffold first; check the path                                                    |
-| `Unknown preset`                              | No such file in `presets/`                  | Use one listed in the usage message, or add a preset                              |
-| `WARNING: unfilled placeholders remain`       | The preset is missing a value               | Add the missing key to the preset and run again, or fill the listed files by hand |
-| `NOTE: .claude/settings.json already existed` | Your project had its own settings           | Copy the kit's `permissions.deny` and `hooks` entries into it by hand             |
-| `/hooks` shows nothing in Claude Code         | Settings not merged, or JSON error          | Merge as above; check the JSON is valid; restart Claude Code                      |
-| Hook error "permission denied"                | Scripts lost their executable bit           | `chmod +x .claude/hooks/*.sh checks/*.sh`                                    |
-| `Permission denied` running `apply.sh`        | Executable bit lost in download             | Run it as `bash ./i2g-kit/apply.sh ...`                                           |
+| Message or problem | Cause | Fix |
+|--------------------|-------|-----|
+| `Project directory not found` | Wrong path, or the app isn't scaffolded yet | Scaffold first; check the path |
+| `Unknown preset` | No such file in `presets/` | Use one listed in the usage message, or add a preset |
+| `WARNING: unfilled placeholders remain` | The preset is missing a value | Add the missing key to the preset and run again, or fill the listed files by hand |
+| `NOTE: .claude/settings.json already existed` | Your project had its own settings | Copy the kit's `permissions.deny` and `hooks` entries into it by hand |
+| `/hooks` shows nothing in Claude Code | Settings not merged, or JSON error | Merge as above; check the JSON is valid; restart Claude Code |
+| Hook error "permission denied" | Scripts lost their executable bit | `chmod +x .claude/hooks/*.sh checks/*.sh` |
+| `Permission denied` running `apply.sh` | Executable bit lost in download | Run it as `bash ./i2g-kit/apply.sh ...` |
 
 ---
 
@@ -165,30 +169,9 @@ Next steps:
    GitHub's compare view `<kit-url>/compare/v1.0.0...v1.1.0`.
 3. Run the new `apply.sh` on the project. It adds any **new** files and leaves existing ones
    alone.
-4. Apply changes to **existing** files by hand. For `CLAUDE.md`, replace everything between
+4. Apply changes to **existing** files by hand. For `AGENTS.md` and `CLAUDE.md`, replace everything between
    the `i2g:start` and `i2g:end` markers with the new section.
 5. Update `version` in the project's `.i2g-kit` and commit.
-
-### From 1.x to 2.0.0
-
-2.0.0 renames `features/` to `stories/` and `scripts/` to `checks/`. In the project:
-
-```bash
-git mv features stories
-git mv scripts checks
-```
-
-Then update the files that refer to those paths: the I2G block in `CLAUDE.md`,
-`.claude/hooks/lib.sh`, `.claude/hooks/guard-story-paths.sh`, `.claude/rules/testing.md`,
-`.claude/skills/*/SKILL.md`, `.github/workflows/i2g-checks.yml`,
-`.github/pull_request_template.md`, `docs/workflow.md`, `stories/README.md` and
-`checks/*.sh`. Easiest is to apply 2.0.0 to an empty folder with the same preset, so the
-placeholders are filled, and copy those files from there. If you changed any of them, apply the
-diff by hand.
-
-```bash
-mkdir /tmp/i2g-fresh && ./i2g-kit/apply.sh /tmp/i2g-fresh --preset <preset> --name <project-name>
-```
 
 Review changes under `.claude/hooks/`, `.claude/skills/` and `.claude/settings.json` with
 extra care: they run on every developer's machine.
@@ -212,36 +195,35 @@ extra care: they run on every developer's machine.
 
 ## What a project gets
 
-| Path                       | Purpose                                                                                                       | Kind      |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------- | --------- |
-| `CLAUDE.md`                | Root agent instructions, always loaded: story-first workflow, TDD rules, when to ask, commands, commits       | Living    |
-| `CLAUDE.local.md.example`  | Template for personal, git-ignored notes                                                                      | -         |
-| `.claude/settings.json`    | Denies agent access to `.env` and CI workflow files; turns on the hooks                                       | Living    |
-| `.claude/hooks/`           | `guard-story-paths.sh` blocks edits to the story's `do-not-touch` paths; `after-edit.sh` formats edited files | -         |
-| `.claude/rules/testing.md` | Loads only when tests are touched: scenario IDs in test names                                                 | Living    |
-| `.claude/skills/`          | `/start-story`, `/review-story`, `/finish-story`                                                              | -         |
-| `docs/intent.md`           | Problem, outcome, success measures. No technology                                                             | Living    |
-| `docs/architecture.md`     | Module map, owners, how modules talk, cross-cutting rules                                                     | Living    |
-| `docs/workflow.md`         | Phases, Definition of Ready, build loop, Definition of Done                                                   | Living    |
-| `docs/adr/`                | MADR template, ADR-0001, and the index agents read first                                                      | Permanent |
-| `docs/templates/`          | Per-module `CLAUDE.md`, `SPEC.md`, `contract.md`, and a path-rule template                                    | -         |
-| `stories/`                 | One temporary folder per story; `_done/` archive                                                              | Temporary |
-| `checks/`                  | Traceability and story-boundary checks, used by CI                                                            | -         |
-| `.github/`                 | Pull request template and the I2G checks workflow                                                             | -         |
-| `.i2g-kit`                 | Which kit version and preset the project was set up with                                                      | -         |
-
-`docs/` holds the project's own documents, which outlive the kit, so it stays at the root where
-people expect it. The kit's own folders are named for what they hold: `stories/` and `checks/`.
-Before 2.0.0 they were `features/` and `scripts/`, which often clashed with a project's own
-`features/` (the Cucumber and Behat default) or `scripts/` (common in Node projects).
+| Path | Purpose | Kind |
+|------|---------|------|
+| `AGENTS.md` | All the agent's general working rules: story-first workflow, build loop, when to ask, Intents and decisions, existing code, commands, commits | Living |
+| `CLAUDE.md` | One line, `@AGENTS.md`, so Claude Code always loads the rules | - |
+| `CLAUDE.local.md.example` | Template for personal, git-ignored notes | - |
+| `.claude/settings.json` | Denies agent access to `.env` and CI workflow files; turns on the hooks | Living |
+| `.claude/hooks/` | `guard-story-paths.sh` blocks edits to the story's `do-not-touch` paths; `after-edit.sh` formats edited files | - |
+| `.claude/rules/testing.md` | Loads only when tests are touched: scenario IDs in test names | Living |
+| `.claude/skills/` | `/review-intent`, `/start-story`, `/review-story`, `/finish-story`, `/close-intent` | - |
+| `docs/product.md` | What the product is now, and which Intents are active | Living |
+| `docs/intents/` | One Intent per goal (`_template.md`); closed Intents move to `_done/` | Open, then permanent |
+| `docs/known-issues.md` | Bugs and failing tests found along the way, each with a ticket | Living |
+| `docs/agent-log.md` | The agent slip log, reviewed at each retrospective | Living |
+| `docs/architecture.md` | Parts, owners, where their code is, how they talk, cross-cutting rules | Living |
+| `docs/workflow.md` | Phases, Definition of Ready, build loop, Definition of Done | Living |
+| `docs/adr/` | Decision record template, ADR-0001, and the index agents read first | Permanent |
+| `docs/templates/` | Per-part `AGENTS.md` (+ one-line `CLAUDE.md`), `SPEC.md`, `CONTRACT.md`; a path-rule template; the characterisation story | - |
+| `stories/` | One temporary folder per story; `_done/` archive | Temporary |
+| `checks/` | Traceability, story-boundary and test-change checks, used by CI | - |
+| `.github/` | Pull request template and the I2G checks workflow | - |
+| `.i2g-kit` | Which kit version and preset the project was set up with | - |
 
 ## Placeholder conventions
 
-| Syntax               | Filled by                                             | When                                                 |
-| -------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
-| `{{snake_case}}`     | `apply.sh`, from the preset (full list in `kit.toml`) | At install                                           |
-| `<!-- TODO: ... -->` | A person                                              | Once, during setup                                   |
-| `<Angle brackets>`   | A person                                              | Every time a template is copied (story, ADR, module) |
+| Syntax | Filled by | When |
+|--------|-----------|------|
+| `{{snake_case}}` | `apply.sh`, from the preset (full list in `kit.toml`) | At install |
+| `<!-- TODO: ... -->` | A person | Once, during setup |
+| `<Angle brackets>` | A person | Every time a template is copied (story, ADR, module) |
 
 ## Adding a stack
 
@@ -257,7 +239,7 @@ Before 2.0.0 they were `features/` and `scripts/`, which often clashed with a pr
 2. Run `tests/run.sh`. It must pass (it needs git; rustfmt is optional).
 3. Update `KIT_VERSION` and `CHANGELOG.md`.
 4. Merge to `main` through a reviewed pull request.
-5. Tag the release: `git tag -a v1.1.0 -m "Intent to Green kit 1.1.0"` and
+5. Tag the release: `git tag -a v3.1.0 -m "Intent to Green kit 3.1.0"` and
    `git push origin v1.1.0`.
 
 The kit contains hooks and skills that run on every developer's machine, so treat changes

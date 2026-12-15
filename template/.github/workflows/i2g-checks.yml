@@ -19,3 +19,8 @@ jobs:
         run: checks/check-traceability.sh
         env:
           BRANCH: ${{ github.head_ref }}
+      - name: No existing test changed without approval
+        run: checks/check-test-changes.sh
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BASE_REF: origin/${{ github.base_ref }}

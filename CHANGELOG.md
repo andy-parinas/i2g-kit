@@ -3,29 +3,30 @@
 Versions follow semantic versioning. MAJOR changes the workflow or file layout, MINOR adds
 files, rules or presets, PATCH fixes wording or scripts. Tag each release as vX.Y.Z.
 
-## 2.0.0 (2026-12-14)
+## 2.0.0 (2026-12-15)
 
-Breaking: the project layout changed. See "From 1.x to 2.0.0" in the README to upgrade.
+Breaking: the agent rules moved and the single intent file was replaced. See "Upgrading a
+project to a newer kit" in the README.
 
-- Renamed `features/` to `stories/` and `scripts/` to `checks/`. The kit is much less likely to
-  clash with a project's own `features/` (Cucumber, Behat) or `scripts/` (Node) folders, and the
-  new names say what each folder holds. `docs/` is unchanged.
-- Updated every reference: `CLAUDE.md`, hooks, skills, the testing rule, the CI workflow, the PR
-  template, `docs/workflow.md` and the check scripts.
-- apply.sh: checks `stories/` and `checks/` for unfilled placeholders and prints the new paths
-  in "Next steps".
-- apply.sh is now executable in git, so `./i2g-kit/apply.sh` works straight after cloning.
-- Added `tests/run.sh` (listed in 1.1.0 but missing): applies every preset to throwaway
-  projects and checks the install, the hooks and the check scripts.
-
-## 1.1.0 (2026-12-14)
-
-- Added apply.sh setup script and tests/run.sh self-test.
-- README: how to use apply.sh, run it outside the project, upgrading, adding a stack.
+- Agent rules now live in `AGENTS.md`; `CLAUDE.md` holds only `@AGENTS.md`, so Claude Code
+  always loads them and other agents can read the same file. Parts get the same pair.
+- `docs/intent.md` replaced by `docs/product.md` (living) and `docs/intents/` (one Intent per
+  goal, with `_template.md` and `_done/`). Intents have a key, a status, Changes and a Result.
+- Story card: `Intent:`, `Ticket:`, `Read:`, `Don't touch:` and `Approved test changes:`.
+  The guard and checks read `Don't touch:` (the old `do-not-touch:` still works).
+- New check `checks/check-test-changes.sh`: fails if an existing test was changed or deleted
+  without approval on the story card. Added to the CI workflow.
+- New skills `/review-intent` (agent as critic, never rewrites) and `/close-intent` (drafts the
+  result). `/start-story` checks the Intent is approved; `/review-story` checks the Intent and
+  test changes; `/finish-story` suggests closing the Intent after its last story.
+- New `docs/known-issues.md`, `docs/agent-log.md` and a characterisation story template for
+  existing code. `docs/workflow.md`, the decision record template, part spec and architecture
+  templates updated to match the process documents. `contract.md` renamed `CONTRACT.md`.
+- Self-test extended to 52 checks.
 
 ## 1.0.0 (2026-12-14)
 
-- First release of the kit as a content-only repository, applied by the `i2g` CLI.
+- First release. `apply.sh` setup script and `tests/run.sh` self-test.
 - `kit.toml` manifest (schema 1) and KIT_FORMAT.md.
 - Presets: Laravel, Rust, Node.
 - Skills: /start-story, /review-story, /finish-story.

@@ -70,11 +70,12 @@ while IFS= read -r rel; do
   esac
   dest="$TARGET/$rel"
 
-  if [ "$rel" = "CLAUDE.md" ] && [ -f "$dest" ]; then
+  if { [ "$rel" = "CLAUDE.md" ] || [ "$rel" = "AGENTS.md" ]; } && [ -f "$dest" ]; then
     if grep -q "i2g:start" "$dest"; then
       skipped+=("$rel (already has the I2G block)")
     else
-      # e.g. Laravel Boost already wrote a CLAUDE.md: add our block, keep theirs
+      # e.g. Laravel Boost already wrote a CLAUDE.md: add our block (a pointer to AGENTS.md),
+      # keep theirs. Same for an AGENTS.md another tool created.
       if [ $DRY -eq 0 ]; then { printf '\n'; render "$src"; } >> "$dest"; fi
       appended+=("$rel")
     fi
@@ -116,7 +117,7 @@ for f in ${appended[@]+"${appended[@]}"}; do echo "  appended: $f"; done
 for f in ${skipped[@]+"${skipped[@]}"};  do echo "  skipped:  $f"; done
 
 if [ $DRY -eq 0 ]; then
-  left="$(cd "$TARGET" && grep -rlE '\{\{[a-z_]+\}\}' CLAUDE.md .claude docs stories checks .github 2>/dev/null || true)"
+  left="$(cd "$TARGET" && grep -rlE '\{\{[a-z_]+\}\}' AGENTS.md CLAUDE.md .claude docs stories checks .github 2>/dev/null || true)"
   if [ -n "$left" ]; then
     echo "WARNING: unfilled placeholders remain in:"; echo "$left" | sed 's/^/  /'
   fi
@@ -130,9 +131,12 @@ fi
 cat <<EOF
 
 Next steps:
-  1. Fill in docs/intent.md and get it approved (no code before this).
-  2. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
-  3. For each module, copy docs/templates/module-*.md and contract.md into $(get_var modules_dir)/<Module>/.
-  4. Commit, then in Claude Code run /hooks to confirm the hooks loaded.
-  5. Write your first story from stories/_template/ and run /start-story <ID>.
+  1. Write docs/product.md (one paragraph) and fill in the roles in docs/workflow.md.
+  2. Write your first Intent: copy docs/intents/_template.md to docs/intents/<key>-<name>.md.
+     A person writes it; run /review-intent <key> for questions; approve it (no code before this).
+  3. Complete the TODOs in docs/architecture.md and docs/adr/0001-*.md.
+  4. For each part, copy docs/templates/module-AGENTS.md (as AGENTS.md), module-CLAUDE.md
+     (as CLAUDE.md), module-SPEC.md (as SPEC.md) and CONTRACT.md into $(get_var modules_dir)/<Part>/.
+  5. Commit, then in Claude Code run /hooks and /context all to confirm hooks and AGENTS.md load.
+  6. Write your first story from stories/_template/ and run /start-story <ID>.
 EOF

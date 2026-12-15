@@ -1,11 +1,11 @@
-Feature: <ID> <Title>   (<BR-MOD-n>)
+Story: <ID> <Title>   (<Business Rules covered>)
 
-  Scenario: <ID>.1 <happy path>
-    Given <state>
-    When <action>
-    Then <outcome>
+  Scenario: <ID>.1 <What should happen>
+    Given <the starting situation>
+    When <the action>
+    Then <the observable result>
 
-  Scenario: <ID>.2 <what must NOT happen: validation, permission or boundary>
-    Given <state>
-    When <action>
-    Then <outcome>
+  Scenario: <ID>.2 <What must NOT happen: invalid input, wrong permission or a boundary>
+    Given <...>
+    When <...>
+    Then <...>
